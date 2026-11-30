@@ -352,6 +352,16 @@ socket.on("data", (chunk) => {
         if (actualHash === expectedHash) {
           console.log("Verification: SUCCESS!");
           console.log("Piece Data is VALID!");
+          // Save Verified Piece to Disk
+const pieceFilePath = `./downloads/piece-${downloadingPieceIndex}.bin`;
+
+fs.writeFileSync(pieceFilePath, pieceBuffer);
+
+console.log("Piece Saved Successfully!");
+console.log("Saved Location:", pieceFilePath);
+console.log("Saved Size:", pieceBuffer.length, "bytes");
+
+
         } else {
           console.log("Verification: FAILED!");
           console.log("Piece Data is CORRUPTED!");
